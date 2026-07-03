@@ -68,11 +68,11 @@
             ./hosts/pc/configuration.nix
             ./hosts/pc/hardware-configuration.nix
             ./hosts/pc/syncthing.nix
+            ./modules/amdgpu.nix
             ./modules/common.nix
             ./modules/git.nix
             ./modules/gnupg.nix
             ./modules/htop.nix
-            ./modules/nvidia.nix
             ./modules/steam.nix
             home-manager-26-05.nixosModules.home-manager
             {
