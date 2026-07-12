@@ -32,6 +32,8 @@
     nix-direnv
     tree
     unzip
+    usbutils
+    usb-modeswitch
     vim
     wget
   ];
