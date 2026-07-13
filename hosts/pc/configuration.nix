@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  nixpkgs-26-05,
   inputs,
   ...
 }:
@@ -12,12 +13,28 @@
     inputs.home-manager-26-05.nixosModules.default
   ];
 
+  hardware.enableRedistributableFirmware = true;
+
+  boot.extraModulePackages = [
+    (config.boot.kernelPackages.rtl88x2bu.overrideAttrs (old: {
+      src = pkgs.fetchFromGitHub {
+        owner = "RinCat";
+        repo = "RTL88x2BU-Linux-Driver";
+        rev = "37f40c5e38deebf8e5b8dd6152d8ba279d6d3d03";
+        hash = "sha256-g7kOmY7os5f6pw/ELCvvwnGigas/KjdJHr+aQMFqDpA=";
+      };
+    }))
+  ];
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.kernelModules = [ "ntsync" ];
+  boot.kernelModules = [
+    "ntsync"
+    "88x2bu"
+  ];
 
   networking.hostName = "leo";
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -27,7 +44,11 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    settings.connection."wifi.powersave" = 2;
+    settings.device."wifi.scan-rand-mac-address" = false;
+  };
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
