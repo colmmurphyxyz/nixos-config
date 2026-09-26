@@ -18,6 +18,7 @@
     foliate
     lunar-client
     jetbrains.idea
+    kdePackages.filelight
   ];
 
   home.sessionVariables = {
