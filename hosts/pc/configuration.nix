@@ -2,6 +2,7 @@
   config,
   pkgs,
   nixpkgs-26-05,
+  lib,
   inputs,
   ...
 }:
@@ -20,8 +21,8 @@
       src = pkgs.fetchFromGitHub {
         owner = "RinCat";
         repo = "RTL88x2BU-Linux-Driver";
-        rev = "37f40c5e38deebf8e5b8dd6152d8ba279d6d3d03";
-        hash = "sha256-g7kOmY7os5f6pw/ELCvvwnGigas/KjdJHr+aQMFqDpA=";
+        rev = "0026128fa37398416bc14a3220e85596b84cf6c7";
+        hash = "sha256-/zfjj/ieLuaCMRFtEsWva6RPmO1bG8nYhSN3Fk0tZPc=";
       };
     }))
   ];
