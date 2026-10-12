@@ -6,7 +6,18 @@
   inputs,
   ...
 }:
-
+let
+  it87 = (
+    config.boot.kernelPackages.it87.overrideAttrs (old: {
+      src = pkgs.fetchFromGitHub {
+        owner = "frankcrawford";
+        repo = "it87";
+        rev = "bd7a566c8a60fe0308d67e26761e16260368191a";
+        hash = "sha256-Xh882j0YK9RF+YqMoP7JydbSLmotxqMTUqF1pjZ6CVE=";
+      };
+    })
+  );
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -17,6 +28,7 @@
   hardware.enableRedistributableFirmware = true;
 
   boot.extraModulePackages = [
+    it87
     (config.boot.kernelPackages.rtl88x2bu.overrideAttrs (old: {
       src = pkgs.fetchFromGitHub {
         owner = "RinCat";
@@ -26,6 +38,23 @@
       };
     }))
   ];
+
+  boot.extraModprobeConfig = ''
+    options it87 ignore_resource_conflict=1
+  '';
+
+  systemd.services.load-it87 = {
+    description = "Load the external it87 hardware monitoring driver";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-modules-load.service" ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStartPre = "${pkgs.kmod}/bin/modprobe hwmon-vid";
+      ExecStart = "${pkgs.kmod}/bin/insmod ${it87}/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/kernel/drivers/hwmon/it87.ko ignore_resource_conflict=1";
+      RemainAfterExit = true;
+    };
+  };
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
