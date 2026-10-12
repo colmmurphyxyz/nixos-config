@@ -26,10 +26,12 @@
     git
     gparted
     htop
+    lm_sensors
     neovim
     nixd
     nixfmt
     nix-direnv
+    s-tui
     tree
     unzip
     usbutils
