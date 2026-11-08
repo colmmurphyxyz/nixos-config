@@ -33,6 +33,7 @@
     nix-direnv
     s-tui
     tree
+    unrar
     unzip
     usbutils
     usb-modeswitch

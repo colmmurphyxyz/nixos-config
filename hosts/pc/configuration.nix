@@ -25,36 +25,47 @@ in
     inputs.home-manager-26-05.nixosModules.default
   ];
 
+  # TEMP
+  nixpkgs.overlays = [
+    (final: prev: {
+      vscode = prev.vscode.overrideAttrs (old: {
+        postPatch =
+          builtins.replaceStrings
+            [ "resources/app/node_modules/@vscode/ripgrep/bin/rg" ]
+            [ "resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
+            old.postPatch;
+      });
+    })
+  ];
   hardware.enableRedistributableFirmware = true;
 
   boot.extraModulePackages = [
-    it87
     (config.boot.kernelPackages.rtl88x2bu.overrideAttrs (old: {
       src = pkgs.fetchFromGitHub {
         owner = "RinCat";
         repo = "RTL88x2BU-Linux-Driver";
-        rev = "0026128fa37398416bc14a3220e85596b84cf6c7";
-        hash = "sha256-/zfjj/ieLuaCMRFtEsWva6RPmO1bG8nYhSN3Fk0tZPc=";
+        rev = "465ae7cb522a382adc85ea5c31f228af8d172148";
+        hash = "sha256-+UDY9B6ZjwkDNbVoYhpwAiZ+cLd72/LMp/mQ6LJN5+0=";
       };
     }))
   ];
 
-  boot.extraModprobeConfig = ''
-    options it87 ignore_resource_conflict=1
-  '';
+  # boot.extraModprobeConfig = ''
+  #   options it87 ignore_resource_conflict=1
+  # '';
 
-  systemd.services.load-it87 = {
-    description = "Load the external it87 hardware monitoring driver";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "systemd-modules-load.service" ];
+  # systemd.services.load-it87 = {
+  #   description = "Load the external it87 hardware monitoring driver";
+  #   wantedBy = [ "multi-user.target" ];
+  #   after = [ "systemd-modules-load.service" ];
 
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStartPre = "${pkgs.kmod}/bin/modprobe hwmon-vid";
-      ExecStart = "${pkgs.kmod}/bin/insmod ${it87}/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/kernel/drivers/hwmon/it87.ko ignore_resource_conflict=1";
-      RemainAfterExit = true;
-    };
-  };
+  #   serviceConfig = {
+  #     Type = "oneshot";
+  #     ExecStartPre = "${pkgs.kmod}/bin/modprobe hwmon-vid";
+  #     ExecStart = "${pkgs.kmod}/bin/insmod ${it87}/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/kernel/drivers/hwmon/it87.ko ignore_resource_conflict=1";
+  #     RemainAfterExit = true;
+  #   };
+  # };
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -142,6 +153,7 @@ in
     dnsmasq
     flac
     kdePackages.filelight
+    kodi
     libreoffice-qt6-fresh
     nixfmt
     obsidian
