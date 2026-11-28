@@ -5,6 +5,7 @@
     ./features/git.nix
     ./features/htop.nix
     ./features/keybinds
+    ./features/vscode
   ];
 
   programs.home-manager.enable = true;
@@ -18,7 +19,6 @@
     foliate
     lunar-client
     jetbrains.idea
-    kdePackages.filelight
   ];
 
   home.sessionVariables = {

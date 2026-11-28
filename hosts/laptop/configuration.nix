@@ -102,6 +102,7 @@
   environment.systemPackages = with pkgs; [
     discord
     flac
+    kdePackages.filelight
     libreoffice-qt6-fresh
     nixfmt
     obsidian
