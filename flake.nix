@@ -6,6 +6,7 @@
     nixpkgs-24-11.url = "github:NixOS/nixpkgs/nixos-24.11";
     nixpkgs-25-11.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-26-05.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-26-11.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager-25-11 = {
@@ -15,6 +16,11 @@
     
     home-manager-26-05 = {
       url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    home-manager-26-11 = {
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -28,8 +34,10 @@
       nixpkgs,
       nixpkgs-25-11,
       nixpkgs-26-05,
+      nixpkgs-26-11,
       home-manager-25-11,
       home-manager-26-05,
+      home-manager-26-11,
       ...
     }@inputs:
     let
@@ -61,7 +69,7 @@
           specialArgs = { inherit inputs; };
         };
 
-        pc = nixpkgs-26-05.lib.nixosSystem {
+        pc = nixpkgs-26-11.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
             ./hosts/pc/pc.nix
@@ -74,7 +82,7 @@
             ./modules/gnupg.nix
             ./modules/htop.nix
             ./modules/steam.nix
-            home-manager-26-05.nixosModules.home-manager
+            home-manager-26-11.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;

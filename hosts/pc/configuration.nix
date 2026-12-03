@@ -1,7 +1,7 @@
 {
   config,
   pkgs,
-  nixpkgs-26-05,
+  nixpkgs-26-11,
   lib,
   inputs,
   ...
@@ -22,7 +22,7 @@ in
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    inputs.home-manager-26-05.nixosModules.default
+    inputs.home-manager-26-11.nixosModules.default
   ];
 
   # TEMP

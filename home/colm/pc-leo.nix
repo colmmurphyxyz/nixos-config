@@ -26,7 +26,6 @@
     foliate
     lunar-client
     jetbrains.idea
-    qbz
   ];
 
   programs.bash = {
